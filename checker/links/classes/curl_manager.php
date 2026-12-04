@@ -162,8 +162,10 @@ class curl_manager {
 
         $code = (int) $curlinfo["http_code"];
         // Some servers answer HEAD with 4xx but GET with 200, so retry once with GET.
+        // Not on 429: a second request right away makes the rate limit worse.
         if ($code >= 400 && $code < 500 && $code !== 429) {
             $curl = new curl();
+            usleep($this->delay * 1000);
             $curl->get($url, null, $curloptions);
             $curlinfo = $curl->get_info();
             $code = (int) $curlinfo["http_code"];

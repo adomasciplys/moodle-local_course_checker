@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Changed
 
-- **Link Checker:** When a HEAD request returns a 4xx status, the link is checked again once with GET and that result is used. Some servers reject HEAD but serve the page with GET.
+- **Link Checker:** When a HEAD request returns a 4xx status (except 429), the link is checked again once with GET and that result is used. Some servers reject HEAD but serve the page with GET.
 
 ## [v5.0-r2] (Build:2026090500), [v4.4-r2] (Build:2026090400) - 2026-09-05
 
