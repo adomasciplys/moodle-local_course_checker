@@ -163,6 +163,7 @@ $string['overview_lastrun'] = 'Letzte Ausführung';
 $string['overview_message'] = 'Meldung';
 $string['overview_nocourses'] = 'Es wurde noch kein Kurs geprüft. Klicken Sie auf "Prüfungen für alle Kurse ausführen", um zu starten.';
 $string['overview_noproblems'] = 'Keine Probleme gefunden.';
+$string['overview_openlink'] = 'Link öffnen';
 $string['overview_pending'] = '{$a} Kurs Checker Aufgaben warten noch auf ihre Ausführung. Der Bericht ist noch nicht vollständig.';
 $string['overview_queued'] = 'Prüfungen für {$a} Kurse eingereiht. Die Ergebnisse erscheinen hier, sobald die Aufgaben ausgeführt wurden.';
 $string['overview_runall'] = 'Prüfungen für alle Kurse ausführen';

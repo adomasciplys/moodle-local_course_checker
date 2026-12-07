@@ -73,6 +73,22 @@ function local_course_checker_overview_badgeclass(string $status): string {
 }
 
 /**
+ * Returns the checked web address of a result, or '' if it has none or it is not a plain http(s) address.
+ *
+ * The address comes from course content, so only http and https pass: a "javascript:" address would run code when clicked.
+ *
+ * @param string|null $customdata The custom_data JSON of a check result.
+ * @return string
+ */
+function local_course_checker_overview_externalurl(?string $customdata): string {
+    $url = json_decode($customdata ?? '', true)['external_link'] ?? '';
+    if (!is_string($url) || !preg_match('#^https?://#i', $url)) {
+        return '';
+    }
+    return clean_param($url, PARAM_URL);
+}
+
+/**
  * Returns the name of a check, e.g. "Link check" for "links".
  *
  * @param string $checkname
@@ -151,6 +167,8 @@ if ($tab === 'problems') {
             'link' => $row->link,
             // The message is also stored as a translation structure, e.g. "The link ... could not be reached".
             'message' => translation_manager::resolve($row->message),
+            // The checked web address (links check only), so it can be opened from the report.
+            'externalurl' => local_course_checker_overview_externalurl($row->custom_data),
         ];
     }
     // Data for the "Problems" tab. The "No problems found" notice is shown only when there are no problems.

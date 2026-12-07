@@ -137,7 +137,7 @@ class overview {
         // Count all problems for the paging bar, then load only the rows of the current page.
         $total = $DB->count_records_sql("SELECT COUNT(1) $from", $params);
         $rows = $DB->get_records_sql(
-            "SELECT r.id, r.status, r.title, r.link, r.message, ch.check_name, k.course_id, c.fullname
+            "SELECT r.id, r.status, r.title, r.link, r.message, r.custom_data, ch.check_name, k.course_id, c.fullname
              $from
              ORDER BY c.fullname, ch.check_name, r.id",
             $params,

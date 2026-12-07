@@ -163,6 +163,7 @@ $string['overview_lastrun'] = 'Last run';
 $string['overview_message'] = 'Message';
 $string['overview_nocourses'] = 'No course has been checked yet. Click "Run checks for all courses" to start.';
 $string['overview_noproblems'] = 'No problems found.';
+$string['overview_openlink'] = 'Open link';
 $string['overview_pending'] = '{$a} course checker tasks are still waiting to run. The report is not complete yet.';
 $string['overview_queued'] = 'Checks queued for {$a} courses. The results appear here when the tasks have run.';
 $string['overview_runall'] = 'Run checks for all courses';

@@ -94,7 +94,12 @@
                 <td>{{checkname}}</td>
                 <td><span class="badge {{badgeclass}}">{{statustext}}</span></td>
                 <td>{{#link}}<a href="{{link}}" target="_blank">{{title}}</a>{{/link}}{{^link}}{{title}}{{/link}}</td>
-                <td>{{{message}}}</td>
+                <td>
+                    {{{message}}}
+                    {{#externalurl}}
+                    <a href="{{externalurl}}" target="_blank" rel="noopener noreferrer nofollow">{{#str}} overview_openlink, local_course_checker {{/str}}</a>
+                    {{/externalurl}}
+                </td>
             </tr>
             {{/rows}}
         </tbody>
